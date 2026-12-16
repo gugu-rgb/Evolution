@@ -1,0 +1,5 @@
+1- generazione dell'obiettivo
+
+2- generazione degli individui della generazione_1
+3- assegnazione di un punteggio percentuale ad ogni individuo della generazione_1
+4- viene stampato ogni individuo della generazione_1, con il suo punteggio di affinita' con l'obiettivo

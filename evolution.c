@@ -23,6 +23,10 @@ int main(){
 	int valore_ascii_minimo = 97;
 	float numero_somiglianze_individuo[N_INDIVIDUI];
 	char per_cento = '%';
+	int random1, random2;
+	int random_bool;
+	int random_char;
+	int s[N_INDIVIDUI][LUNGHEZZA_STRINGHE+1];
 
 	printf("Obiettivo:\n");
 	// Pulizia della stringa vuota
@@ -72,11 +76,6 @@ int main(){
 			++individuo_percentuale_maggiore;
 		}
 	}
-
-	int random1, random2;
-	int random_bool;
-	int random_char;
-	int s[N_INDIVIDUI][LUNGHEZZA_STRINGHE+1];
 
 	// Controllo se esiste gia' una stringa uguale all'obiettivo
 	if(numero_somiglianze_individuo[individuo_percentuale_maggiore] == 100){
