@@ -25,14 +25,20 @@ int main(){
 	char per_cento;
 
 	int random_char;
+	int cella_random;
+	int candidato_accoppiamento_1;
+	int candidato_accoppiamento_2;
+	int accoppiamenti_riusciti;
 
 	int i;
 	int j;
 	
 	int numero_generazione;
 	int punteggio_di_somiglianza_generazione_1[N_INDIVIDUI];
+	int punteggio_massimo_di_somiglianza_generazione_1;
 
 	bool obiettivo_raggiunto;
+	bool mutazione_genetica;
 	
 
 	// Inizializzazioni delle variabili
@@ -90,6 +96,12 @@ int main(){
 				obiettivo_raggiunto = true;
 			}
 		}
+		// Identificazione del punteggio di somiglianza massimo della generazione_1
+		for(i=0; i<N_INDIVIDUI; ++i){
+			if(punteggio_di_somiglianza_generazione_1[i] > punteggio_massimo_di_somiglianza_generazione_1){
+				punteggio_massimo_di_somiglianza_generazione_1 = punteggio_di_somiglianza_generazione_1[i];
+			}
+		}
 		// Lagenerazione e' stata completamente generata, quindi viene aumentato il contatore delle generazioni
 		++numero_generazione;
 		// Viene stampato il numero di generazione, ogni individuo (con un indice ad esso assegnato) e la sua percentuale di affinita' con l'obiettivo
@@ -97,9 +109,46 @@ int main(){
 		for(i=0; i<N_INDIVIDUI; ++i){
 			printf("%d)  [%s]  %d%c\n",(i + 1), generazione_1[i], punteggio_di_somiglianza_generazione_1[i], per_cento);
 		}
-		
-			
+
+		// Spostamento di tutti gli individui della generazione_1 nella generazione_temp
+		for(i=0; i<N_INDIVIDUI; ++i){
+			for(j=0; j<=N_CARATTERI; ++j){
+				generazione_temp[i][j] = generazione_1[i][j];
+			}
+		}
+
+		// Accoppiamenti
+		accoppiamenti_riusciti = 0;
+		while(accoppiamenti_riusciti < N_INDIVIDUI){
+			// Selezione del primo candidato
+			do{
+				candidato_accoppiamento_1 = rand()% ((N_INDIVIDUI - 1) - 0 + 1);
+			}while(punteggio_di_somiglianza_generazione_1[candidato_accoppiamento_1] < (punteggio_massimo_di_somiglianza_generazione_1 / 4));
+			// Selezione del secondo candidato
+			do{
+				candidato_accoppiamento_2 = rand()% ((N_INDIVIDUI - 1) - 0 + 1);
+			}while((punteggio_di_somiglianza_generazione_1[candidato_accoppiamento_2] < (punteggio_massimo_di_somiglianza_generazione_1 / 4)) || (candidato_accoppiamento_2 == candidato_accoppiamento_1));
+			// Accoppiamento
+			cella_random = rand()% ((N_CARATTERI - 2) - 1 + 1) + 1;
+			for(i=0; i<cella_random; ++i){
+				generazione_1[accoppiamenti_riusciti][i] = generazione_temp[candidato_accoppiamento_1][i]; 
+			}
+			for(i=cella_random; i<N_CARATTERI; ++i){
+				generazione_1[accoppiamenti_riusciti][i] = generazione_temp[candidato_accoppiamento_2][i];
+			}
+			// Possibilita' di introduzione di una mutazione genetica
+			mutazione_genetica = rand()% (1 - 0 + 1);
+			while(mutazione_genetica == 1){
+				random_char = rand()% (valore_ascii_max - valore_ascii_min + 1) + valore_ascii_min;
+				cella_random = rand()% ((N_CARATTERI - 1) - 0 + 1);
+				generazione_1[accoppiamenti_riusciti][cella_random] = random_char;
+				mutazione_genetica = rand()% (1 - 0 + 1);
+			}
+			// Fine accoppiamento
+			++accoppiamenti_riusciti;
+		}
 	}while(obiettivo_raggiunto == false);
+	printf("Obiettivo raggiunto!");
 
 	return 0;
 }

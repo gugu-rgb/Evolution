@@ -3,3 +3,9 @@
 2- generazione degli individui della generazione_1
 3- assegnazione di un punteggio percentuale ad ogni individuo della generazione_1
 4- viene stampato ogni individuo della generazione_1, con il suo punteggio di affinita' con l'obiettivo
+
+5- copia degli individui della generazione_1 nella generazione_temp
+
+6- selezione dei candidati per l'accoppiamento
+7- accoppiamento
+8- possibile mutazione genetica
