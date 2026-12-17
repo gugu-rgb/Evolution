@@ -161,7 +161,7 @@ int main(){
 	}while(obiettivo_raggiunto == false);
 
 	// L'obiettivo e' stato raggiunto
-	printf("Obiettivo raggiunto!");
+	printf("\nObiettivo raggiunto!");
 
 	return 0;
 }

@@ -6,10 +6,10 @@
 #include<stdbool.h>
 
 // Numero di individui per ogni generazione
-#define N_INDIVIDUI 27
+#define N_INDIVIDUI 20
 
 // Numero di caratteri che compongono ogni individuo
-#define N_CARATTERI 17
+#define N_CARATTERI 20
 
 int main(){
 
@@ -67,23 +67,21 @@ int main(){
 	// Stampa dell'obiettivo
 	printf("Obiettivo:\n[%s]\n\n",obiettivo);
 
-
+	// Pulizia degli array della prima generazione_1
+	for(i=0; i<N_INDIVIDUI; ++i){
+		for(j=0; j<=N_CARATTERI; ++j){
+			generazione_1[i][j] = '\0';
+		}
+	}
+	// Generazione di tutti gli individui della prima generazione_1
+	for(i=0; i<N_INDIVIDUI; ++i){
+		for(j=0; j<N_CARATTERI; ++j){
+			random_char = rand()% (valore_ascii_max - valore_ascii_min + 1) + valore_ascii_min;
+			generazione_1[i][j] = random_char;
+		}
+	}
 
 	do{
-	
-		// Pulizia degli array della generazione_1
-		for(i=0; i<N_INDIVIDUI; ++i){
-			for(j=0; j<=N_CARATTERI; ++j){
-				generazione_1[i][j] = '\0';
-			}
-		}
-		// Generazione di tutti gli individui della generazione_1
-		for(i=0; i<N_INDIVIDUI; ++i){
-			for(j=0; j<N_CARATTERI; ++j){
-				random_char = rand()% (valore_ascii_max - valore_ascii_min + 1) + valore_ascii_min;
-				generazione_1[i][j] = random_char;
-			}
-		}
 		// Assegnazione di un punteggio per somiglianza all'obiettivo ad ogni individuo della generazione_1
 		for(i=0; i<N_INDIVIDUI; ++i){
 			punteggio_di_somiglianza_generazione_1[i] = 0;
@@ -168,7 +166,7 @@ int main(){
 	}while(obiettivo_raggiunto == false);
 
 	// L'obiettivo e' stato raggiunto
-	printf("Obiettivo raggiunto!");
+	printf("\nObiettivo raggiunto!");
 
 	return 0;
 }
