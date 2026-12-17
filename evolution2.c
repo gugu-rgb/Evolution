@@ -36,6 +36,8 @@ int main(){
 	int numero_generazione;
 	float punteggio_di_somiglianza_generazione_1[N_INDIVIDUI];
 	float punteggio_massimo_di_somiglianza_generazione_1;
+	float punteggio_massimo_di_somiglianza_totale;
+	float punteggio_minimo_generazione_1;
 
 	bool obiettivo_raggiunto;
 	bool mutazione_genetica;
@@ -91,17 +93,19 @@ int main(){
 					++punteggio_di_somiglianza_generazione_1[i];
 				}
 			}
+			// Trasformazione del punteggio in percentuale
 			punteggio_di_somiglianza_generazione_1[i] = (float)(punteggio_di_somiglianza_generazione_1[i] / N_CARATTERI) * 100;
-			// Se il punteggio e' pieno, l'obiettivo e' stato raggiunto
-			if(punteggio_di_somiglianza_generazione_1[i] == 100){
-				obiettivo_raggiunto = true;
-			}
 		}
 		// Identificazione del punteggio di somiglianza massimo della generazione_1
+		punteggio_massimo_di_somiglianza_generazione_1 = 0;
 		for(i=0; i<N_INDIVIDUI; ++i){
 			if(punteggio_di_somiglianza_generazione_1[i] > punteggio_massimo_di_somiglianza_generazione_1){
 				punteggio_massimo_di_somiglianza_generazione_1 = punteggio_di_somiglianza_generazione_1[i];
 			}
+		}
+		// Assegnazione del punteggio massimo di somiglianza totale
+		if(punteggio_massimo_di_somiglianza_generazione_1 > punteggio_massimo_di_somiglianza_totale){
+			punteggio_massimo_di_somiglianza_totale = punteggio_massimo_di_somiglianza_generazione_1;
 		}
 		// Lagenerazione e' stata completamente generata, quindi viene aumentato il contatore delle generazioni
 		++numero_generazione;
@@ -110,45 +114,53 @@ int main(){
 		for(i=0; i<N_INDIVIDUI; ++i){
 			printf("%d)  [%s]  %.1f%c\n",(i + 1), generazione_1[i], punteggio_di_somiglianza_generazione_1[i], per_cento);
 		}
-
-		// Spostamento di tutti gli individui della generazione_1 nella generazione_temp
-		for(i=0; i<N_INDIVIDUI; ++i){
-			for(j=0; j<=N_CARATTERI; ++j){
-				generazione_temp[i][j] = generazione_1[i][j];
-			}
+		// Viene controllato se l'obiettivo e' stato raggiunto
+		if(punteggio_massimo_di_somiglianza_totale == 100){
+			obiettivo_raggiunto = true;
 		}
-
-		// Accoppiamenti
-		accoppiamenti_riusciti = 0;
-		while(accoppiamenti_riusciti < N_INDIVIDUI){
-			// Selezione del primo candidato
-			do{
-				candidato_accoppiamento_1 = rand()% ((N_INDIVIDUI - 1) - 0 + 1);
-			}while(punteggio_di_somiglianza_generazione_1[candidato_accoppiamento_1] < (punteggio_massimo_di_somiglianza_generazione_1 / 4));
-			// Selezione del secondo candidato
-			do{
-				candidato_accoppiamento_2 = rand()% ((N_INDIVIDUI - 1) - 0 + 1);
-			}while((punteggio_di_somiglianza_generazione_1[candidato_accoppiamento_2] < (punteggio_massimo_di_somiglianza_generazione_1 / 4)) || (candidato_accoppiamento_2 == candidato_accoppiamento_1));
-			// Accoppiamento
-			cella_random = rand()% ((N_CARATTERI - 2) - 1 + 1) + 1;
-			for(i=0; i<cella_random; ++i){
-				generazione_1[accoppiamenti_riusciti][i] = generazione_temp[candidato_accoppiamento_1][i]; 
-			}
-			for(i=cella_random; i<N_CARATTERI; ++i){
-				generazione_1[accoppiamenti_riusciti][i] = generazione_temp[candidato_accoppiamento_2][i];
-			}
-			// Possibilita' di introduzione di una mutazione genetica
-			mutazione_genetica = rand()% (1 - 0 + 1);
-			while(mutazione_genetica == 1){
-				random_char = rand()% (valore_ascii_max - valore_ascii_min + 1) + valore_ascii_min;
-				cella_random = rand()% ((N_CARATTERI - 1) - 0 + 1);
-				generazione_1[accoppiamenti_riusciti][cella_random] = random_char;
-				mutazione_genetica = rand()% (1 - 0 + 1);
-			}
-			// Fine accoppiamento
-			++accoppiamenti_riusciti;
+		
+		if(obiettivo_raggiunto == false){
+				// Spostamento di tutti gli individui della generazione_1 nella generazione_temp
+				for(i=0; i<N_INDIVIDUI; ++i){
+					for(j=0; j<=N_CARATTERI; ++j){
+						generazione_temp[i][j] = generazione_1[i][j];
+					}
+				}
+		
+				// Accoppiamenti
+				accoppiamenti_riusciti = 0;
+				while(accoppiamenti_riusciti < N_INDIVIDUI){
+					// Selezione del primo candidato
+					do{
+						candidato_accoppiamento_1 = rand()% ((N_INDIVIDUI - 1) - 0 + 1);
+					}while(punteggio_di_somiglianza_generazione_1[candidato_accoppiamento_1] < (punteggio_massimo_di_somiglianza_generazione_1 / 4));
+					// Selezione del secondo candidato
+					do{
+						candidato_accoppiamento_2 = rand()% ((N_INDIVIDUI - 1) - 0 + 1);
+					}while(candidato_accoppiamento_2 == candidato_accoppiamento_1);
+					// Accoppiamento
+					cella_random = rand()% ((N_CARATTERI - 2) - 1 + 1) + 1;
+					for(i=0; i<cella_random; ++i){
+						generazione_1[accoppiamenti_riusciti][i] = generazione_temp[candidato_accoppiamento_1][i]; 
+					}
+					for(i=cella_random; i<N_CARATTERI; ++i){
+						generazione_1[accoppiamenti_riusciti][i] = generazione_temp[candidato_accoppiamento_2][i];
+					}
+					// Possibilita' di introduzione di una mutazione genetica
+					mutazione_genetica = rand()% (1 - 0 + 1);
+					while(mutazione_genetica == 1){
+						random_char = rand()% (valore_ascii_max - valore_ascii_min + 1) + valore_ascii_min;
+						cella_random = rand()% ((N_CARATTERI - 1) - 0 + 1);
+						generazione_1[accoppiamenti_riusciti][cella_random] = random_char;
+						mutazione_genetica = rand()% (1 - 0 + 1);
+					}
+					// Fine accoppiamento
+					++accoppiamenti_riusciti;
+				}
 		}
 	}while(obiettivo_raggiunto == false);
+
+	// L'obiettivo e' stato raggiunto
 	printf("Obiettivo raggiunto!");
 
 	return 0;
