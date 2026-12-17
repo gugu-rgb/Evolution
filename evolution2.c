@@ -6,10 +6,10 @@
 #include<stdbool.h>
 
 // Numero di individui per ogni generazione
-#define N_INDIVIDUI 20
+#define N_INDIVIDUI 27
 
 // Numero di caratteri che compongono ogni individuo
-#define N_CARATTERI 20
+#define N_CARATTERI 17
 
 int main(){
 
@@ -34,8 +34,8 @@ int main(){
 	int j;
 	
 	int numero_generazione;
-	int punteggio_di_somiglianza_generazione_1[N_INDIVIDUI];
-	int punteggio_massimo_di_somiglianza_generazione_1;
+	float punteggio_di_somiglianza_generazione_1[N_INDIVIDUI];
+	float punteggio_massimo_di_somiglianza_generazione_1;
 
 	bool obiettivo_raggiunto;
 	bool mutazione_genetica;
@@ -92,6 +92,7 @@ int main(){
 				}
 			}
 			punteggio_di_somiglianza_generazione_1[i] = (float)(punteggio_di_somiglianza_generazione_1[i] / N_CARATTERI) * 100;
+			// Se il punteggio e' pieno, l'obiettivo e' stato raggiunto
 			if(punteggio_di_somiglianza_generazione_1[i] == 100){
 				obiettivo_raggiunto = true;
 			}
@@ -105,9 +106,9 @@ int main(){
 		// Lagenerazione e' stata completamente generata, quindi viene aumentato il contatore delle generazioni
 		++numero_generazione;
 		// Viene stampato il numero di generazione, ogni individuo (con un indice ad esso assegnato) e la sua percentuale di affinita' con l'obiettivo
-		printf("Generazione: %d\n",numero_generazione);
+		printf("Generazione: %d Punteggio massimo di somiglianza della generazione: %.1f\n",numero_generazione, punteggio_massimo_di_somiglianza_generazione_1);
 		for(i=0; i<N_INDIVIDUI; ++i){
-			printf("%d)  [%s]  %d%c\n",(i + 1), generazione_1[i], punteggio_di_somiglianza_generazione_1[i], per_cento);
+			printf("%d)  [%s]  %.1f%c\n",(i + 1), generazione_1[i], punteggio_di_somiglianza_generazione_1[i], per_cento);
 		}
 
 		// Spostamento di tutti gli individui della generazione_1 nella generazione_temp
