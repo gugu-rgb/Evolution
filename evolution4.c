@@ -6,10 +6,10 @@
 #include<stdbool.h>
 
 // Numero di individui per ogni generazione
-#define N_INDIVIDUI 20
+#define N_INDIVIDUI 40
 
 // Numero di caratteri che compongono ogni individuo
-#define N_CARATTERI 20
+#define N_CARATTERI 15
 
 int main(){
 
@@ -26,6 +26,9 @@ int main(){
 
 	int random_char;
 	int cella_random;
+	int numero_percentuale_random;
+	bool presenza_candidato_accoppiamento_1;
+	bool presenza_candidato_accoppiamento_2;
 	int candidato_accoppiamento_1;
 	int candidato_accoppiamento_2;
 	int accoppiamenti_riusciti;
@@ -107,7 +110,7 @@ int main(){
 		// Lagenerazione e' stata completamente generata, quindi viene aumentato il contatore delle generazioni
 		++numero_generazione;
 		// Viene stampato il numero di generazione, ogni individuo (con un indice ad esso assegnato) e la sua percentuale di affinita' con l'obiettivo
-		printf("Generazione: %d Punteggio massimo di somiglianza della generazione: %.1f\n",numero_generazione, punteggio_massimo_di_somiglianza_generazione_1);
+		printf("Generazione: %d | Punteggio massimo di somiglianza della generazione: %.1f | Punteggio di somiglianza massimo totale: %.1f\n",numero_generazione, punteggio_massimo_di_somiglianza_generazione_1,punteggio_massimo_di_somiglianza_totale);
 		for(i=0; i<N_INDIVIDUI; ++i){
 			printf("%d)  [%s]  %.1f%c\n",(i + 1), generazione_1[i], punteggio_di_somiglianza_generazione_1[i], per_cento);
 		}
@@ -129,20 +132,30 @@ int main(){
 				while(accoppiamenti_riusciti < N_INDIVIDUI){
 				
 					// Designazione degli individui da accoppiare
-					// Primo individuo (punteggio massimo)
-					candidato_accoppiamento_1 = 0;
-					for(i=0; i<N_INDIVIDUI; ++i){
-						if(punteggio_di_somiglianza_generazione_1[i] > punteggio_di_somiglianza_generazione_1[candidato_accoppiamento_1]){
-							candidato_accoppiamento_1 = i;
+					// Primo individuo
+					presenza_candidato_accoppiamento_1 = false;
+					while(presenza_candidato_accoppiamento_1 == false){
+						for(i=0; i<N_INDIVIDUI; ++i){
+							numero_percentuale_random = rand()% (100 - 0 + 1);
+							if(numero_percentuale_random <= punteggio_di_somiglianza_generazione_1[i]){
+								candidato_accoppiamento_1 = i;
+								presenza_candidato_accoppiamento_1 = true;
+							}
 						}
 					}
-					// Secondo individuo (punteggio massimo dopo il primo)
-					candidato_accoppiamento_2 = 0;
-					for(i=0; i<N_INDIVIDUI; ++i){
-						if((punteggio_di_somiglianza_generazione_1[i] > punteggio_di_somiglianza_generazione_1[candidato_accoppiamento_1]) && (i != candidato_accoppiamento_1)){
-							candidato_accoppiamento_2 = i;
+					printf("Primo candidato per l'accoppiamento: %d   ",(candidato_accoppiamento_1+1));
+					// Secondo individuo
+					presenza_candidato_accoppiamento_2 = false;
+					while(presenza_candidato_accoppiamento_2 == false){
+						for(i=0; i<N_INDIVIDUI; ++i){
+							numero_percentuale_random = rand()% (100 - 0 + 1);
+							if((numero_percentuale_random <= punteggio_di_somiglianza_generazione_1[i]) && (i != candidato_accoppiamento_1)){
+								candidato_accoppiamento_2 = i;
+								presenza_candidato_accoppiamento_2 = true;
+							}
 						}
 					}
+					printf("Secondo candidato per l'accoppiamento: %d\n",(candidato_accoppiamento_2+1));
 					// Accoppiamento
 					cella_random = rand()% ((N_CARATTERI - 2) - 1 + 1) + 1;
 					for(i=0; i<cella_random; ++i){
