@@ -6,10 +6,10 @@
 #include<stdbool.h>
 
 // Numero di individui per ogni generazione
-#define N_INDIVIDUI 40
+#define N_INDIVIDUI 100
 
 // Numero di caratteri che compongono ogni individuo
-#define N_CARATTERI 15
+#define N_CARATTERI 10
 
 int main(){
 
@@ -42,6 +42,7 @@ int main(){
 	float punteggio_massimo_di_somiglianza_totale;
 
 	bool obiettivo_raggiunto;
+	int numero_mutazioni[N_INDIVIDUI];
 	bool mutazione_genetica;
 	
 
@@ -109,11 +110,14 @@ int main(){
 		}
 		// Lagenerazione e' stata completamente generata, quindi viene aumentato il contatore delle generazioni
 		++numero_generazione;
-		// Viene stampato il numero di generazione, ogni individuo (con un indice ad esso assegnato) e la sua percentuale di affinita' con l'obiettivo
+		// Viene stampato il numero di generazione, ogni individuo (con un indice ad esso assegnato), la sua percentuale di affinita' con l'obiettivo e il numero di mutazioni genetiche che ha subito
+		printf("\n");
 		printf("Generazione: %d | Punteggio massimo di somiglianza della generazione: %.1f | Punteggio di somiglianza massimo totale: %.1f\n",numero_generazione, punteggio_massimo_di_somiglianza_generazione_1,punteggio_massimo_di_somiglianza_totale);
+		printf("Individui:\n");
 		for(i=0; i<N_INDIVIDUI; ++i){
-			printf("%d)  [%s]  %.1f%c\n",(i + 1), generazione_1[i], punteggio_di_somiglianza_generazione_1[i], per_cento);
+			printf("%d)  [%s]  %.1f%c | Numero di mutazioni genetiche: %d\n",(i + 1), generazione_1[i], punteggio_di_somiglianza_generazione_1[i], per_cento, numero_mutazioni[i]);
 		}
+		printf("\n");
 		// Viene controllato se l'obiettivo e' stato raggiunto
 		if(punteggio_massimo_di_somiglianza_totale == 100){
 			obiettivo_raggiunto = true;
@@ -126,11 +130,13 @@ int main(){
 						generazione_temp[i][j] = generazione_1[i][j];
 					}
 				}
-		
+
+				printf("Accoppiamenti avvenuti tra gli individui di questa generazione:\n");
 				// Accoppiamenti
 				accoppiamenti_riusciti = 0;
 				while(accoppiamenti_riusciti < N_INDIVIDUI){
 				
+					printf("Indice dell'individuo della generazione successiva generato: %d)   ",(accoppiamenti_riusciti + 1));
 					// Designazione degli individui da accoppiare
 					// Primo individuo
 					presenza_candidato_accoppiamento_1 = false;
@@ -166,10 +172,12 @@ int main(){
 					}
 					// Possibilita' di introduzione di una mutazione genetica
 					mutazione_genetica = rand()% (1 - 0 + 1);
+					numero_mutazioni[accoppiamenti_riusciti] = 0;
 					while(mutazione_genetica == 1){
 						random_char = rand()% (valore_ascii_max - valore_ascii_min + 1) + valore_ascii_min;
 						cella_random = rand()% ((N_CARATTERI - 1) - 0 + 1);
 						generazione_1[accoppiamenti_riusciti][cella_random] = random_char;
+						++numero_mutazioni[accoppiamenti_riusciti];
 						mutazione_genetica = rand()% (1 - 0 + 1);
 					}
 					// Fine accoppiamento
@@ -179,7 +187,7 @@ int main(){
 	}while(obiettivo_raggiunto == false);
 
 	// L'obiettivo e' stato raggiunto
-	printf("\nObiettivo raggiunto!");
+	printf("\nObiettivo raggiunto!\n");
 
 	return 0;
 }
