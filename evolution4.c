@@ -6,10 +6,10 @@
 #include<stdbool.h>
 
 // Numero di individui per ogni generazione
-#define N_INDIVIDUI 100
+#define N_INDIVIDUI 10
 
 // Numero di caratteri che compongono ogni individuo
-#define N_CARATTERI 10
+#define N_CARATTERI 5
 
 int main(){
 
