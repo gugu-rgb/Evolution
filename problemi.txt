@@ -1,0 +1,3 @@
+1- Da un certo numero di individui (~10) in poi, sembra vengano scelti per la riproduzione solo, o quasi, individui nelle posizioni finali, ad esempio su 100 individui non vengono scelti per la riproduzione individui sotto il 70 sembrerebbe.
+2- Le variabili N_INDIVIDUI e N_CARATTERI sono hard-coded.
+3- sopra un certo numero di individui o caratteri sembra entrare in un ciclo infinito, ma e' solo un'ipotesi che va verificata con un calcolo delle probabilita'.

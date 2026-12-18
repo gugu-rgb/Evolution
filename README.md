@@ -1,4 +1,4 @@
-##Simulatore dell'evoluzione di una popolazione di stringhe
+#Simulatore dell'evoluzione di una popolazione di stringhe
 Simulatore scritto in C dell'evoluzione di una popolazio e di stringhe generazione dopo generazione fino alla raggiunta di un'obiettivo che rappresenta la forma finale
 
 La popolazione è co.posta da un numero di infividui definito e stabile che non cambia tra una generazione e l'altra
