@@ -43,6 +43,7 @@ int main(){
 
 	bool obiettivo_raggiunto;
 	int numero_mutazioni[N_INDIVIDUI];
+	int indice_mutazione[N_INDIVIDUI][N_CARATTERI];
 	bool mutazione_genetica;
 	
 
@@ -54,6 +55,11 @@ int main(){
 	obiettivo_raggiunto = false;
 	for(i=0; i<N_INDIVIDUI; ++i){
 		punteggio_di_somiglianza_generazione_1[i] = 0;
+	}
+	for(i=0; i<N_INDIVIDUI; ++i){
+		for(j=0; j<N_CARATTERI; ++j){
+			indice_mutazione[i][j] = 0;
+		}
 	}
 
 
@@ -139,9 +145,10 @@ int main(){
 					printf("Indice dell'individuo della generazione successiva generato: %d)   ",(accoppiamenti_riusciti + 1));
 					// Designazione degli individui da accoppiare
 					// Primo individuo
+					// Ricerca a partire da quello con indice maggiore
 					presenza_candidato_accoppiamento_1 = false;
 					while(presenza_candidato_accoppiamento_1 == false){
-						for(i=0; i<N_INDIVIDUI; ++i){
+						for(i=(N_INDIVIDUI - 1); i>=0; --i){
 							numero_percentuale_random = rand()% (100 - 0 + 1);
 							if(numero_percentuale_random <= punteggio_di_somiglianza_generazione_1[i]){
 								candidato_accoppiamento_1 = i;
@@ -176,8 +183,13 @@ int main(){
 					while(mutazione_genetica == 1){
 						random_char = rand()% (valore_ascii_max - valore_ascii_min + 1) + valore_ascii_min;
 						cella_random = rand()% ((N_CARATTERI - 1) - 0 + 1);
-						generazione_1[accoppiamenti_riusciti][cella_random] = random_char;
-						++numero_mutazioni[accoppiamenti_riusciti];
+						if(indice_mutazione[accoppiamenti_riusciti][cella_random] != 1){
+							generazione_1[accoppiamenti_riusciti][cella_random] = random_char;
+							if(numero_mutazioni[accoppiamenti_riusciti] < N_CARATTERI){
+								++numero_mutazioni[accoppiamenti_riusciti];
+							}
+							indice_mutazione[accoppiamenti_riusciti][cella_random] = 1;
+						}
 						mutazione_genetica = rand()% (1 - 0 + 1);
 					}
 					// Fine accoppiamento

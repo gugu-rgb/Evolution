@@ -55,7 +55,9 @@ int main(){
 	for(i=0; i<N_INDIVIDUI; ++i){
 		punteggio_di_somiglianza_generazione_1[i] = 0;
 	}
-
+	for(i=0; i<N_INDIVIDUI; ++i){
+		numero_mutazioni[i] = 0;
+	}
 
 
 	// Generazione dell'obiettivo
@@ -141,7 +143,7 @@ int main(){
 					// Primo individuo
 					presenza_candidato_accoppiamento_1 = false;
 					while(presenza_candidato_accoppiamento_1 == false){
-						for(i=0; i<N_INDIVIDUI; ++i){
+						for(i=(N_INDIVIDUI - 1); i>=0; --i){
 							numero_percentuale_random = rand()% (100 - 0 + 1);
 							if(numero_percentuale_random <= punteggio_di_somiglianza_generazione_1[i]){
 								candidato_accoppiamento_1 = i;
