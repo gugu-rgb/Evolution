@@ -44,6 +44,7 @@ int main(){
 	bool obiettivo_raggiunto;
 	int numero_mutazioni[N_INDIVIDUI];
 	bool mutazione_genetica;
+	int indice_mutazione[N_INDIVIDUI][N_CARATTERI];
 	
 
 	// Inizializzazioni delle variabili
@@ -173,14 +174,28 @@ int main(){
 						generazione_1[accoppiamenti_riusciti][i] = generazione_temp[candidato_accoppiamento_2][i];
 					}
 					// Possibilita' di introduzione di una mutazione genetica
+					for(i=0; i<N_INDIVIDUI; ++i){
+						for(j=0; j<N_CARATTERI; ++j){
+							indice_mutazione[i][j] = 0;
+						}
+					}
+					
 					mutazione_genetica = rand()% (1 - 0 + 1);
 					numero_mutazioni[accoppiamenti_riusciti] = 0;
 					while(mutazione_genetica == 1){
 						random_char = rand()% (valore_ascii_max - valore_ascii_min + 1) + valore_ascii_min;
 						cella_random = rand()% ((N_CARATTERI - 1) - 0 + 1);
-						generazione_1[accoppiamenti_riusciti][cella_random] = random_char;
-						++numero_mutazioni[accoppiamenti_riusciti];
-						mutazione_genetica = rand()% (1 - 0 + 1);
+						if(indice_mutazione[accoppiamenti_riusciti][cella_random] != 1){
+							generazione_1[accoppiamenti_riusciti][cella_random] = random_char;
+							indice_mutazione[accoppiamenti_riusciti][cella_random] = 1;
+							++numero_mutazioni[accoppiamenti_riusciti];
+							if(numero_mutazioni[accoppiamenti_riusciti] < N_CARATTERI){
+								mutazione_genetica = rand()% (1 - 0 + 1);
+							}
+							else{
+								mutazione_genetica = 0;
+							}
+						}
 					}
 					// Fine accoppiamento
 					++accoppiamenti_riusciti;
